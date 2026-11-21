@@ -26,6 +26,11 @@ interface ElementSnapshot {
   sourceElement: HTMLElement;
 }
 
+interface CachedSnapshot {
+  key: boolean;
+  snapshot: ElementSnapshot;
+}
+
 interface FlowCanvas {
   canvas: HTMLCanvasElement;
   context: CanvasRenderingContext2D;
@@ -76,7 +81,7 @@ async function captureElementSnapshot(
     const renderedElement = await html2canvas(root, {
       backgroundColor: null,
       logging: false,
-      scale: 1,
+      scale: 0.75,
       useCORS: true,
       onclone: (clonedDocument) => {
         const clonedRoot = clonedDocument.querySelector<HTMLElement>(
@@ -212,29 +217,33 @@ function ParticleFlowGroup({
   children,
   transitionKey,
   direction,
-  maxParticles = 6200,
+  maxParticles = 2400,
   sx,
   ...boxProps
 }: ParticleFlowGroupProps) {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const isDesktop = useMediaQuery("(min-width:900px)");
+  const isDesktop = useMediaQuery("(min-width:900px)", { noSsr: true });
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const snapshotRef = useRef<ElementSnapshot | null>(null);
+  const snapshotRef = useRef<CachedSnapshot | null>(null);
   const previousKeyRef = useRef(transitionKey);
+  const captureKeyRef = useRef(transitionKey);
 
   // Capture the initial hero after the browser has painted it. The screenshot
   // library is expensive and the desktop hero is hidden on smaller screens.
   useEffect(() => {
-    if (!isDesktop || reduceMotion || snapshotRef.current) return;
+    if (!isDesktop || reduceMotion) return;
     const root = rootRef.current;
     if (!root) return;
 
     let active = true;
+    let idleHandle: number | undefined;
+    const isNewLayout = captureKeyRef.current !== transitionKey;
+    captureKeyRef.current = transitionKey;
     const capture = () => {
       if (!active || !root.isConnected || root.getBoundingClientRect().width === 0) return;
       captureElementSnapshot(root, maxParticles)
         .then((snapshot) => {
-          if (active) snapshotRef.current = snapshot;
+          if (active) snapshotRef.current = { key: transitionKey, snapshot };
         })
         .catch(() => { /* The layout remains usable if canvas capture fails. */ });
     };
@@ -242,15 +251,19 @@ function ParticleFlowGroup({
       requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
       cancelIdleCallback?: (handle: number) => void;
     };
-    const idleHandle = idleWindow.requestIdleCallback?.(capture, { timeout: 1500 });
-    const timer = idleHandle === undefined ? window.setTimeout(capture, 250) : undefined;
+    // Capture the settled layout while idle. Never start a screenshot during
+    // the particle animation or while the card is sliding into place.
+    const timer = window.setTimeout(() => {
+      idleHandle = idleWindow.requestIdleCallback?.(capture);
+      if (idleHandle === undefined) capture();
+    }, isNewLayout ? PARTICLE_DURATION + 200 : 250);
 
     return () => {
       active = false;
       if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle);
-      if (timer !== undefined) window.clearTimeout(timer);
+      window.clearTimeout(timer);
     };
-  }, [isDesktop, maxParticles, reduceMotion]);
+  }, [isDesktop, maxParticles, reduceMotion, transitionKey]);
 
   useLayoutEffect(() => {
     if (!rootRef.current || !isDesktop) return undefined;
@@ -263,7 +276,8 @@ function ParticleFlowGroup({
     if (
       previousKeyRef.current === transitionKey ||
       reduceMotion ||
-      !snapshotRef.current?.particles.length
+      snapshotRef.current?.key !== previousKeyRef.current ||
+      !snapshotRef.current.snapshot.particles.length
     ) {
       previousKeyRef.current = transitionKey;
 
@@ -274,7 +288,7 @@ function ParticleFlowGroup({
 
     previousKeyRef.current = transitionKey;
 
-    const previousSnapshot = snapshotRef.current;
+    const previousSnapshot = snapshotRef.current.snapshot;
     const particles: FlowParticle[] = previousSnapshot.particles.map((particle, index) => {
       const seed = particle.x * 0.37 + particle.y * 0.61 + index * 0.19;
 
@@ -288,11 +302,6 @@ function ParticleFlowGroup({
     const { canvas, context } = createFlowCanvas();
     const startTime = performance.now();
     const originalTransitionProperty = root.style.transitionProperty;
-    let targetSnapshot: ElementSnapshot | null = null;
-    let targetCaptureStarted = false;
-    let targetWaitStarted: number | null = null;
-    let accumulatedTargetWait = 0;
-
     const flowCanvas = canvas;
     const layoutContainer = root.parentElement;
     const originalLayoutTransitionProperty =
@@ -304,37 +313,8 @@ function ParticleFlowGroup({
     root.style.opacity = "0";
     root.getBoundingClientRect();
 
-    function beginTargetCapture() {
-      if (targetCaptureStarted) return;
-      targetCaptureStarted = true;
-
-      captureElementSnapshot(root, maxParticles).then((snapshot) => {
-        if (!active) return;
-        targetSnapshot = snapshot;
-        snapshotRef.current = snapshot;
-      }).catch(() => {
-        // Continue the same animation using normalized particle positions.
-        if (active) targetSnapshot = previousSnapshot;
-      });
-    }
-
     function drawFrame(now: number) {
-      let elapsed = Math.max(
-        0,
-        now - startTime - accumulatedTargetWait,
-      );
-
-      if (!targetSnapshot && elapsed >= DISSOLVE_DURATION) {
-        targetWaitStarted ??= now;
-        elapsed = DISSOLVE_DURATION;
-      } else if (targetSnapshot && targetWaitStarted !== null) {
-        accumulatedTargetWait += now - targetWaitStarted;
-        targetWaitStarted = null;
-        elapsed = Math.max(
-          0,
-          now - startTime - accumulatedTargetWait,
-        );
-      }
+      const elapsed = Math.max(0, now - startTime);
 
       const progress = Math.min(elapsed / PARTICLE_DURATION, 1);
       const dissolveProgress = Math.min(elapsed / DISSOLVE_DURATION, 1);
@@ -364,12 +344,6 @@ function ParticleFlowGroup({
       );
       const easedContentReveal =
         1 - (1 - contentRevealProgress) ** 2;
-      const liveContentProgress = Math.min(
-        1,
-        Math.max(0, (reassembleProgress - 0.72) / 0.28),
-      );
-      const easedLiveContent =
-        1 - (1 - liveContentProgress) ** 2;
       const particleOpacity =
         flowProgress < 1
           ? particleFormationProgress
@@ -398,36 +372,9 @@ function ParticleFlowGroup({
         context.restore();
       }
 
-      if (
-        contentRevealProgress > 0 &&
-        targetSnapshot?.image
-      ) {
-        context.save();
-        context.globalAlpha =
-          easedContentReveal * (1 - easedLiveContent);
-        context.drawImage(
-          targetSnapshot.image,
-          targetSnapshot.rect.left,
-          targetSnapshot.rect.top,
-          targetSnapshot.rect.width,
-          targetSnapshot.rect.height,
-        );
-        context.restore();
-      }
-
-      particles.forEach((particle, index) => {
-        const exactTargets = targetSnapshot?.particles;
-        const exactTarget = exactTargets?.length
-          ? exactTargets[
-              Math.floor(index * (exactTargets.length / particles.length))
-            ]
-          : null;
-        const targetX =
-          exactTarget?.x ??
-          liveRect.left + particle.normalizedX * liveRect.width;
-        const targetY =
-          exactTarget?.y ??
-          liveRect.top + particle.normalizedY * liveRect.height;
+      particles.forEach((particle) => {
+        const targetX = liveRect.left + particle.normalizedX * liveRect.width;
+        const targetY = liveRect.top + particle.normalizedY * liveRect.height;
         const localProgress = Math.min(
           1,
           Math.max(
@@ -452,21 +399,12 @@ function ParticleFlowGroup({
           deltaY * travelProgress +
           (deltaX / distance) * particle.curve * curveProgress;
 
-        context.beginPath();
         context.fillStyle = `rgba(${particle.red}, ${particle.green}, ${particle.blue}, ${particle.alpha * particleOpacity})`;
-        context.arc(
-          x,
-          y,
-          particle.radius * (1 + curveProgress * 0.22),
-          0,
-          Math.PI * 2,
-        );
-        context.fill();
+        const size = particle.radius * 2 * (1 + curveProgress * 0.22);
+        context.fillRect(x - size / 2, y - size / 2, size, size);
       });
 
-      root.style.opacity = targetSnapshot
-        ? String(easedLiveContent)
-        : String(easedContentReveal);
+      root.style.opacity = String(easedContentReveal);
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(drawFrame);
@@ -487,8 +425,7 @@ function ParticleFlowGroup({
       }
     }
 
-    beginTargetCapture();
-    drawFrame(performance.now());
+    animationFrame = requestAnimationFrame(drawFrame);
 
     return () => {
       active = false;

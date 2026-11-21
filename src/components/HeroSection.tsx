@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import {
   Box,
   Button,
@@ -7,6 +7,7 @@ import {
   IconButton,
   Stack,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -40,8 +41,16 @@ function renderPanel(panel: CardPanelId) {
 }
 
 function HeroSection({ activePanel, setActivePanel }: NavigationProps) {
+  const isDesktop = useMediaQuery("(min-width:900px)", { noSsr: true });
   const hasActivePanel = activePanel !== "home";
   const [hasPanelInLayout, setHasPanelInLayout] = useState(hasActivePanel);
+  const previousDesktopRef = useRef(isDesktop);
+
+  useEffect(() => {
+    if (previousDesktopRef.current === isDesktop) return;
+    previousDesktopRef.current = isDesktop;
+    setHasPanelInLayout(hasActivePanel);
+  }, [hasActivePanel, isDesktop]);
 
   function handleNextClick() {
     if (!hasActivePanel) {
@@ -72,7 +81,7 @@ function HeroSection({ activePanel, setActivePanel }: NavigationProps) {
       <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 4, md: 3 } }}>
 
         {/* ── MOBILE/TABLET: card open → show card full width with back button ── */}
-        {hasActivePanel && (
+        {!isDesktop && hasActivePanel && (
           <Box sx={{ display: { xs: "block", md: "none" } }}>
             <Stack direction="row" sx={{ alignItems: "center", mb: { xs: 2, sm: 3 }, gap: 1 }}>
               <Button
@@ -102,7 +111,7 @@ function HeroSection({ activePanel, setActivePanel }: NavigationProps) {
         )}
 
         {/* ── MOBILE/TABLET: no card → show hero full width ── */}
-        {!hasActivePanel && (
+        {!isDesktop && !hasActivePanel && (
           <Box sx={{ display: { xs: "block", md: "none" } }}>
             <Stack spacing={{ xs: 2, sm: 3 }} sx={{ maxWidth: { sm: 600 }, mx: { sm: "auto" } }}>
               <Chip
@@ -227,7 +236,7 @@ function HeroSection({ activePanel, setActivePanel }: NavigationProps) {
         )}
 
         {/* ── DESKTOP: side-by-side layout ── */}
-        <Box
+        {isDesktop && <Box
           sx={{
             display: { xs: "none", md: "grid" },
             gridTemplateColumns: hasPanelInLayout ? "1fr 1.2fr" : "1fr",
@@ -381,7 +390,7 @@ function HeroSection({ activePanel, setActivePanel }: NavigationProps) {
             onPresenceChange={setHasPanelInLayout}
             renderPanel={renderPanel}
           />
-        </Box>
+        </Box>}
 
       </Container>
     </Box>
