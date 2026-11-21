@@ -51,8 +51,8 @@ const uiText = {
     sendMessage: "Send Message",
     sending: "Sending...",
     sentSuccessfully: "Message sent successfully.",
+    sendFailed: "Message could not be sent. Please try again or use the email link above.",
     helperText: "This form sends your message directly to my email.",
-    hiddenFrameTitle: "web3forms-hidden-frame",
   },
   footer: {
     rightsReserved: "All rights reserved.",

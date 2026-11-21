@@ -1,6 +1,9 @@
 import { AppBar, Box, Button, Container, Toolbar } from "@mui/material";
+import type { MouseEvent } from "react";
 import uiText from "../content/uiText";
 import type { NavigationProps } from "../types/navigation";
+import type { PanelId } from "../types/navigation";
+import { panelPath } from "../navigation";
 
 function Header({ activePanel, setActivePanel }: NavigationProps) {
   const buttonWidth = 96;
@@ -8,6 +11,12 @@ function Header({ activePanel, setActivePanel }: NavigationProps) {
   const activeIndex = uiText.navigation.findIndex(
     (item) => item.value === activePanel,
   );
+
+  function handleNavigation(event: MouseEvent<HTMLAnchorElement>, panel: PanelId) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setActivePanel(panel);
+  }
 
   return (
     <AppBar
@@ -22,19 +31,22 @@ function Header({ activePanel, setActivePanel }: NavigationProps) {
           disableGutters
           sx={{ display: { xs: "flex", md: "none" }, justifyContent: "stretch", minHeight: { xs: "48px !important", sm: "56px !important" } }}
         >
-          <Box sx={{ display: "flex", width: "100%", gap: { xs: "3px", sm: "6px" }, overflowX: "auto", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
+          <Box component="nav" aria-label="Primary" sx={{ display: "flex", width: "100%", gap: { xs: "3px", sm: "6px" }, overflowX: "auto", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
             {uiText.navigation.map((item) => (
               <Button
                 key={item.value}
-                onClick={() => setActivePanel(item.value)}
+                href={panelPath(item.value)}
+                onClick={(event) => handleNavigation(event, item.value)}
+                aria-current={activePanel === item.value ? "page" : undefined}
+                aria-label={item.value === "certifications" ? "Certifications" : undefined}
                 sx={{
                   flex: { xs: "0 0 auto", sm: 1 },
                   minWidth: { xs: 60, sm: 0 },
-                  height: { xs: "36px", sm: "42px" },
+                  height: { xs: "44px", sm: "44px" },
                   px: { xs: 0.5, sm: 0 },
                   borderRadius: 2,
                   textTransform: "none",
-                  fontSize: { xs: "10px", sm: "13px" },
+                  fontSize: { xs: "12px", sm: "13px" },
                   fontWeight: 600,
                   letterSpacing: 0,
                   whiteSpace: "nowrap",
@@ -58,6 +70,8 @@ function Header({ activePanel, setActivePanel }: NavigationProps) {
           sx={{ display: { xs: "none", md: "flex" }, justifyContent: "center" }}
         >
           <Box
+            component="nav"
+            aria-label="Primary"
             sx={{
               position: "relative",
               display: "flex",
@@ -82,7 +96,10 @@ function Header({ activePanel, setActivePanel }: NavigationProps) {
             {uiText.navigation.map((item) => (
               <Button
                 key={item.value}
-                onClick={() => setActivePanel(item.value)}
+                href={panelPath(item.value)}
+                onClick={(event) => handleNavigation(event, item.value)}
+                aria-current={activePanel === item.value ? "page" : undefined}
+                aria-label={item.value === "certifications" ? "Certifications" : undefined}
                 sx={{
                   width: `${buttonWidth}px`,
                   height: "44px",

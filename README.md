@@ -26,17 +26,14 @@ Install dependencies with `npm ci`, then run `npm run dev`.
 
 ## Contact Form Setup
 
-This portfolio uses [Web3Forms](https://web3forms.com/) for the contact form.
+This portfolio uses [Web3Forms](https://web3forms.com/) for the contact form. The browser submits JSON and shows success only after the API confirms it.
 
-1. Go to https://web3forms.com and get a free access key using your email
-2. In `src/components/ContactCard.tsx`, replace `<YOUR_WEB3FORMS_ACCESS_KEY>` with your key
+If you fork this site, get your own access key from Web3Forms and update the `access_key` input in `src/components/ContactCard.tsx`.
 
 ## Deployment
 
-The project deploys automatically to GitHub Pages via GitHub Actions on every push to `main`.
+The project deploys automatically to GitHub Pages via GitHub Actions on every push to `main`. The build creates a page and metadata for each portfolio section, plus `sitemap.xml`, so section URLs work when opened directly.
 
-Make sure the `base` in `vite.config.ts` matches your GitHub repository name:
+The canonical URL origin defaults to `https://sahil-1727.github.io`. Set `SITE_ORIGIN` during the build if the site moves to a custom domain.
 
-```ts
-base: "/your-repo-name/",
-```
+Keep the `base` in `vite.config.ts` aligned with the GitHub Pages path. The generated section URLs and asset paths use that value.

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState, type FormEvent } from "react";
 
 import {
   Box,
@@ -16,8 +16,8 @@ import profile from "../content/profile";
 import uiText from "../content/uiText";
 
 function ContactCard() {
-  const formRef = useRef<HTMLFormElement | null>(null);
   const [status, setStatus] = useState("");
+  const [statusKind, setStatusKind] = useState<"success" | "error" | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const contactLinks = [
@@ -29,17 +29,36 @@ function ContactCard() {
     },
   ];
 
-  function handleSubmit() {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
     setStatus(uiText.contact.sending);
+    setStatusKind(null);
     setIsSubmitting(true);
-  }
 
-  function handleIframeLoad() {
-    if (!isSubmitting) return;
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result: { success?: boolean } = await response.json();
+      if (!response.ok || result.success !== true) throw new Error("Submission failed");
 
-    setStatus(uiText.contact.sentSuccessfully);
-    setIsSubmitting(false);
-    formRef.current?.reset();
+      setStatus(uiText.contact.sentSuccessfully);
+      setStatusKind("success");
+      form.reset();
+    } catch {
+      setStatus(uiText.contact.sendFailed);
+      setStatusKind("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -112,19 +131,10 @@ function ContactCard() {
 
         <Divider />
 
-        <iframe
-          name="web3forms-hidden-frame"
-          title={uiText.contact.hiddenFrameTitle}
-          style={{ display: "none" }}
-          onLoad={handleIframeLoad}
-        />
-
         <Box
           component="form"
-          ref={formRef}
           action="https://api.web3forms.com/submit"
           method="POST"
-          target="web3forms-hidden-frame"
           onSubmit={handleSubmit}
         >
           <Typography variant="h6" sx={{ mb: 2 }}>
@@ -191,10 +201,11 @@ function ContactCard() {
               {status && (
                 <Typography
                   variant="body2"
+                  role={statusKind === "error" ? "alert" : "status"}
                   sx={{
-                    color: status === uiText.contact.sentSuccessfully
+                    color: statusKind === "success"
                       ? "success.main"
-                      : "text.secondary",
+                      : statusKind === "error" ? "error.main" : "text.secondary",
                     fontWeight: 600,
                   }}
                 >
