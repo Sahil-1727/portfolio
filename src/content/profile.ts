@@ -235,11 +235,11 @@ const profile: PortfolioProfile = {
     },
     {
       id: "devtrack",
-      title: "DevTrack: Internship Application Tracker",
+      title: "DevTrack — AI-Powered Internship Tracker",
       type: "Full Stack",
       description:
-        "Developed and deployed a full-stack internship tracker to Render in 15 days using 4 Flask blueprints and SQLAlchemy ORM. Engineered a secure REST API with Bearer token authentication and implemented dynamic search, filtering, pagination, and Chart.js visualizations across 100+ records.",
-      tech: ["Flask", "PostgreSQL", "SQLAlchemy", "REST API", "Chart.js"],
+        "Built a profile-aware AI career assistant using Groq that gives personalized interview and internship guidance from a user’s profile and applications, with consent and topic guardrails. Developed the responsive React and TypeScript frontend and Flask backend to track applications with search, status filters, and pagination. Deployed on Render with Neon PostgreSQL and SQLAlchemy.",
+      tech: ["Groq API", "React", "TypeScript", "Flask", "PostgreSQL", "SQLAlchemy"],
       link: "https://github.com/Sahil-1727/devtrack",
       liveLink: "https://devtrack-fjw4.onrender.com/",
     },
