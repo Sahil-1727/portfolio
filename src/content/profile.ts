@@ -205,6 +205,16 @@ const profile: PortfolioProfile = {
       liveLink: "https://coursewise-ro10.onrender.com/",
     },
     {
+      id: "devtrack",
+      title: "DevTrack — AI-Powered Internship Tracker",
+      type: "Full Stack",
+      description:
+        "Built a profile-aware AI career assistant using Groq that gives personalized interview and internship guidance from a user’s profile and applications, with consent and topic guardrails. Developed the responsive React and TypeScript frontend and Flask backend to track applications with search, status filters, and pagination. Deployed on Render with Neon PostgreSQL and SQLAlchemy.",
+      tech: ["Groq API", "React", "TypeScript", "Flask", "PostgreSQL", "SQLAlchemy"],
+      link: "https://github.com/Sahil-1727/devtrack",
+      liveLink: "https://devtrack-fjw4.onrender.com/",
+    },
+    {
       id: "housePricePredictor",
       title: "Bangalore House Price Predictor",
       type: "Machine Learning",
@@ -232,16 +242,6 @@ const profile: PortfolioProfile = {
       tech: ["ESP8266", "C++", "Python", "Flask", "MySQL", "REST API"],
       link: "https://github.com/Sahil-1727/smart-home-nodemcu",
       liveLink: "https://drive.google.com/drive/folders/1sxf_2_LJ4erH08dEwIo-839QQIJ9MK70",
-    },
-    {
-      id: "devtrack",
-      title: "DevTrack — AI-Powered Internship Tracker",
-      type: "Full Stack",
-      description:
-        "Built a profile-aware AI career assistant using Groq that gives personalized interview and internship guidance from a user’s profile and applications, with consent and topic guardrails. Developed the responsive React and TypeScript frontend and Flask backend to track applications with search, status filters, and pagination. Deployed on Render with Neon PostgreSQL and SQLAlchemy.",
-      tech: ["Groq API", "React", "TypeScript", "Flask", "PostgreSQL", "SQLAlchemy"],
-      link: "https://github.com/Sahil-1727/devtrack",
-      liveLink: "https://devtrack-fjw4.onrender.com/",
     },
   ],
   contact: {
