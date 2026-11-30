@@ -115,9 +115,19 @@ function ProjectsCard() {
                   </Box>
                 </Stack>
 
-                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
-                  {project.description}
-                </Typography>
+                {project.highlights ? (
+                  <Box component="ul" sx={{ m: 0, pl: 2.5, color: "text.secondary" }}>
+                    {project.highlights.map((highlight) => (
+                      <Typography component="li" variant="body2" key={highlight} sx={{ lineHeight: 1.6, mb: 0.75 }}>
+                        {highlight}
+                      </Typography>
+                    ))}
+                  </Box>
+                ) : (
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                    {project.description}
+                  </Typography>
+                )}
 
                 <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
                   {project.tech.map((item) => (

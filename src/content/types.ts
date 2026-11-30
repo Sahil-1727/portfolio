@@ -68,6 +68,7 @@ export interface Project {
   title: string;
   type: string;
   description: string;
+  highlights?: string[];
   tech: string[];
   link: string;
   liveLink?: string;

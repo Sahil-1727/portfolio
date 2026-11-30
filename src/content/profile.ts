@@ -199,7 +199,13 @@ const profile: PortfolioProfile = {
       title: "Coursewise — RAG Assistant for Educational Videos",
       type: "GenAI / RAG",
       description:
-        "Built a local pipeline that extracts lecture audio with FFmpeg, transcribes Hindi speech with Whisper, and preserves video titles and timestamps. Initially used Ollama with BGE-M3 embeddings and Llama 3.2 to answer questions from relevant transcript excerpts. Expanded the project into a responsive React and FastAPI app with ChromaDB search, cited answers, and links to the original YouTube lessons at the relevant timestamps. For the deployed version, grouped transcripts into 45-second passages, generated Gemini embeddings, and used Gemini for answers. Deployed the app on Render with an encrypted course index.",
+        "A retrieval-augmented assistant that answers questions about educational videos with cited transcript passages and timestamped YouTube links.",
+      highlights: [
+        "Built a local pipeline with FFmpeg and Whisper to extract lecture audio, transcribe Hindi speech, and preserve video titles and timestamps.",
+        "Prototyped retrieval with Ollama, BGE-M3 embeddings, and Llama 3.2, then expanded it into a responsive React and FastAPI app using ChromaDB for cited answers.",
+        "For the deployed version, grouped transcripts into 45-second passages, generated Gemini embeddings, and used Gemini to answer questions.",
+        "Deployed on Render with an encrypted course index and links to the original YouTube lessons at relevant timestamps.",
+      ],
       tech: ["Python", "React", "FastAPI", "Whisper", "FFmpeg", "Ollama", "BGE-M3", "Llama 3.2", "ChromaDB", "Gemini API", "Docker", "Render"],
       link: "https://github.com/Sahil-1727/Rag-Based-AI-Teaching-Assistant",
       liveLink: "https://coursewise-ro10.onrender.com/",
