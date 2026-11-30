@@ -180,7 +180,12 @@ const profile: PortfolioProfile = {
       type: "Data Science / Machine Learning",
       status: "In Development",
       description:
-        "An end-to-end business intelligence and ML system built on real-world e-commerce data to uncover customer, product, revenue, delivery, seller, and customer-voice insights. Structured around three questions: What is happening? → Why is it happening? → What should the business do next? Planned modules include Customer Segmentation, Customer Value & Retention, Product & Revenue Intelligence, Delivery & Seller Intelligence, Customer Voice Analysis, and ML-based Recommendations.",
+        "An end-to-end business intelligence and machine learning system for turning e-commerce data into actionable recommendations.",
+      highlights: [
+        "Analyzes customer, product, revenue, delivery, seller, and customer feedback data to explain business performance.",
+        "Organizes insights around three questions: What is happening? Why is it happening? What should the business do next?",
+        "Planned modules include customer segmentation, retention and value, product and revenue intelligence, delivery and seller analysis, customer voice, and ML recommendations.",
+      ],
       tech: ["Python", "Pandas", "NumPy", "SQL", "PostgreSQL", "scikit-learn", "Matplotlib", "Seaborn", "Flask", "HTML/CSS", "Bootstrap"],
       link: "https://github.com/Sahil-1727/Business-Decision-Intelligence",
     },
@@ -189,7 +194,12 @@ const profile: PortfolioProfile = {
       title: "AI Interviewer",
       type: "GenAI / Flask",
       description:
-        "A Flask application for interview practice using a job description and PDF resume. Google Gemini generates personalized technical, project, problem-solving, and behavioral questions, evaluates answers with scores from 0–10, and produces a final scorecard with strengths, areas to improve, and a recommendation. Supports typed answers or microphone recordings transcribed locally with faster-whisper, on-demand question audio via edge-tts, and an optional camera preview. Session state is stored server-side with Flask-Session to handle growing interview history without hitting cookie size limits.",
+        "An AI interview practice app that tailors questions and feedback to a job description and résumé.",
+      highlights: [
+        "Uses Google Gemini to create technical, project, problem-solving, and behavioral questions, score answers, and produce a final interview scorecard.",
+        "Supports typed or recorded answers, local transcription with faster-whisper, question audio with edge-tts, and an optional camera preview.",
+        "Stores session data server-side with Flask-Session to support longer interview histories.",
+      ],
       tech: ["Python", "Flask", "Google Gemini API", "faster-whisper", "edge-tts", "pypdf", "Flask-Session"],
       link: "https://github.com/Sahil-1727/AI-Interviewer",
       liveLink: "https://ai-interviewer-795b.onrender.com/",
@@ -215,7 +225,12 @@ const profile: PortfolioProfile = {
       title: "DevTrack — AI-Powered Internship Tracker",
       type: "Full Stack",
       description:
-        "Built a profile-aware AI career assistant using Groq that gives personalized interview and internship guidance from a user’s profile and applications, with consent and topic guardrails. Developed the responsive React and TypeScript frontend and Flask backend to track applications with search, status filters, and pagination. Deployed on Render with Neon PostgreSQL and SQLAlchemy.",
+        "An internship tracker with a profile-aware AI career assistant for personalized interview and internship guidance.",
+      highlights: [
+        "Uses Groq to provide guidance from a user’s profile and applications, with consent and topic guardrails.",
+        "Built a responsive React and TypeScript frontend with a Flask backend for application tracking, search, status filters, and pagination.",
+        "Deployed on Render with Neon PostgreSQL and SQLAlchemy.",
+      ],
       tech: ["Groq API", "React", "TypeScript", "Flask", "PostgreSQL", "SQLAlchemy"],
       link: "https://github.com/Sahil-1727/devtrack",
       liveLink: "https://devtrack-fjw4.onrender.com/",
@@ -225,7 +240,12 @@ const profile: PortfolioProfile = {
       title: "Bangalore House Price Predictor",
       type: "Machine Learning",
       description:
-        "Built an end-to-end ML pipeline using Random Forest Regressor with median imputation, standard scaling, and one-hot encoding via sklearn's ColumnTransformer. Evaluated with 10-fold cross-validation and deployed as a Flask REST API with a /predict endpoint serving real-time predictions from JSON input.",
+        "A house price prediction service built with a trained machine learning pipeline and Flask API.",
+      highlights: [
+        "Built a Random Forest pipeline with median imputation, standard scaling, and one-hot encoding using scikit-learn’s ColumnTransformer.",
+        "Evaluated the model with 10-fold cross-validation.",
+        "Deployed a Flask REST API with a /predict endpoint for real-time predictions from JSON input.",
+      ],
       tech: ["Python", "scikit-learn", "Flask", "REST API", "joblib"],
       link: "https://github.com/Sahil-1727/bangalore-house-price-predictor",
     },
@@ -234,7 +254,11 @@ const profile: PortfolioProfile = {
       title: "Digital Queue Management System",
       type: "SaaS Platform",
       description:
-        "Developed a multi-tenant SaaS queue platform for clinics, integrating the OpenRouteService API for live tracking and automating queue-position email notifications via the Brevo API.",
+        "A multi-tenant queue management platform for clinics with live tracking and automated notifications.",
+      highlights: [
+        "Built the platform to support multiple clinics and their queues.",
+        "Integrated OpenRouteService for live tracking and Brevo to email queue position updates.",
+      ],
       tech: ["Python", "Flask", "SQL", "OpenRouteService API", "Brevo API"],
       link: "https://github.com/Sahil-1727/digital-queue-management-system",
       liveLink: "https://digital-queue-management-system-1.onrender.com",
@@ -244,7 +268,12 @@ const profile: PortfolioProfile = {
       title: "Smart Home IoT System",
       type: "IoT / Embedded Systems",
       description:
-        "Built a 3-layer IoT system where a Flask backend controls 4 room lights on an ESP8266 over HTTP GET endpoints, with a web dashboard and voice commands. Logged every device action and event to MySQL, and handled hardware quirks such as active-LOW pins and transistor-driven LED circuits. Debugged integration issues across firmware, backend, and network (threading, CPU load, race conditions) and documented the architecture and data flow.",
+        "A three-layer smart home system for controlling room lights through a web dashboard and voice commands.",
+      highlights: [
+        "Connected a Flask backend to four ESP8266-controlled lights through HTTP endpoints.",
+        "Logged device actions and events in MySQL and handled active-low pins and transistor-driven LED circuits.",
+        "Debugged firmware, backend, and network issues, including threading, CPU load, and race conditions; documented the system architecture and data flow.",
+      ],
       tech: ["ESP8266", "C++", "Python", "Flask", "MySQL", "REST API"],
       link: "https://github.com/Sahil-1727/smart-home-nodemcu",
       liveLink: "https://drive.google.com/drive/folders/1sxf_2_LJ4erH08dEwIo-839QQIJ9MK70",
