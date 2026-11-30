@@ -178,7 +178,6 @@ const profile: PortfolioProfile = {
       id: "bizIntelEngine",
       title: "Business Decision Intelligence Engine",
       type: "Data Science / Machine Learning",
-      status: "Completed",
       description:
         "An end-to-end business intelligence dashboard built with the Olist e-commerce dataset, turning data into actionable business recommendations.",
       highlights: [
