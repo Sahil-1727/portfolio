@@ -187,6 +187,7 @@ const profile: PortfolioProfile = {
       ],
       tech: ["Python", "Pandas", "NumPy", "SQL", "PostgreSQL", "Scikit-learn", "Matplotlib", "Seaborn", "Flask", "Plotly", "Bootstrap"],
       link: "https://github.com/Sahil-1727/Business-Decision-Intelligence",
+      liveLink: "https://ecommerce-intelligence-hazel.vercel.app/",
     },
     {
       id: "aiInterviewer",
