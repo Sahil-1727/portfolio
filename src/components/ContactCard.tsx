@@ -106,7 +106,7 @@ function ContactCard() {
                 borderLeftColor: "primary.main",
                 color: "text.primary",
                 cursor: "pointer",
-                transition: "all 250ms ease",
+                transition: "transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease",
                 "& .MuiButton-startIcon": { color: "primary.main" },
                 "&:hover": {
                   transform: "translateY(-3px)",

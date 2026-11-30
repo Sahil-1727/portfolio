@@ -68,7 +68,7 @@ function SkillsCard() {
                 backgroundColor: "white",
                 border: "1px solid",
                 borderColor: "divider",
-                transition: "all 250ms ease",
+                transition: "transform 180ms ease, box-shadow 180ms ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: 3,

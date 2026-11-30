@@ -26,11 +26,6 @@ interface ElementSnapshot {
   sourceElement: HTMLElement;
 }
 
-interface CachedSnapshot {
-  key: boolean;
-  snapshot: ElementSnapshot;
-}
-
 interface FlowCanvas {
   canvas: HTMLCanvasElement;
   context: CanvasRenderingContext2D;
@@ -224,7 +219,7 @@ function ParticleFlowGroup({
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isDesktop = useMediaQuery("(min-width:900px)", { noSsr: true });
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const snapshotRef = useRef<CachedSnapshot | null>(null);
+  const snapshotsRef = useRef(new Map<boolean, ElementSnapshot>());
   const previousKeyRef = useRef(transitionKey);
   const captureKeyRef = useRef(transitionKey);
 
@@ -243,7 +238,11 @@ function ParticleFlowGroup({
       if (!active || !root.isConnected || root.getBoundingClientRect().width === 0) return;
       captureElementSnapshot(root, maxParticles)
         .then((snapshot) => {
-          if (active) snapshotRef.current = { key: transitionKey, snapshot };
+          // Keep the capture keyed to the layout it started from. A panel
+          // change can clean up this effect while html2canvas is still
+          // rendering; discarding that result makes the next transition miss
+          // its source snapshot intermittently.
+          if (root.isConnected) snapshotsRef.current.set(transitionKey, snapshot);
         })
         .catch(() => { /* The layout remains usable if canvas capture fails. */ });
     };
@@ -254,9 +253,12 @@ function ParticleFlowGroup({
     // Capture the settled layout while idle. Never start a screenshot during
     // the particle animation or while the card is sliding into place.
     const timer = window.setTimeout(() => {
-      idleHandle = idleWindow.requestIdleCallback?.(capture);
+      // Idle callbacks can be postponed indefinitely on a busy page. That
+      // leaves the initial snapshot unavailable when the first panel change
+      // arrives, so cap the wait and capture even under sustained activity.
+      idleHandle = idleWindow.requestIdleCallback?.(capture, { timeout: 700 });
       if (idleHandle === undefined) capture();
-    }, isNewLayout ? PARTICLE_DURATION + 200 : 250);
+    }, isNewLayout ? PARTICLE_DURATION + 200 : 0);
 
     return () => {
       active = false;
@@ -272,12 +274,13 @@ function ParticleFlowGroup({
     let active = true;
     let animationFrame: number | undefined;
     let sourceOverlay: HTMLElement | null;
+    const sourceKey = previousKeyRef.current;
+    const sourceSnapshot = snapshotsRef.current.get(sourceKey);
 
     if (
-      previousKeyRef.current === transitionKey ||
+      sourceKey === transitionKey ||
       reduceMotion ||
-      snapshotRef.current?.key !== previousKeyRef.current ||
-      !snapshotRef.current.snapshot.particles.length
+      !sourceSnapshot?.particles.length
     ) {
       previousKeyRef.current = transitionKey;
 
@@ -288,7 +291,7 @@ function ParticleFlowGroup({
 
     previousKeyRef.current = transitionKey;
 
-    const previousSnapshot = snapshotRef.current.snapshot;
+    const previousSnapshot = sourceSnapshot;
     const particles: FlowParticle[] = previousSnapshot.particles.map((particle, index) => {
       const seed = particle.x * 0.37 + particle.y * 0.61 + index * 0.19;
 

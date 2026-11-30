@@ -86,8 +86,8 @@ function LiquidGlassCard({ children, sx = [], ...paperProps }: PaperProps) {
           backgroundColor: "rgba(252, 253, 255, 0.6)",
           backgroundImage:
             "linear-gradient(145deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 42%, transparent 64%, rgba(255,255,255,0.1) 100%)",
-          backdropFilter: { xs: "none", md: "blur(9px) saturate(116%) brightness(102%)" },
-          WebkitBackdropFilter: { xs: "none", md: "blur(9px) saturate(116%) brightness(102%)" },
+          backdropFilter: { xs: "none", md: "blur(7px) saturate(112%)" },
+          WebkitBackdropFilter: { xs: "none", md: "blur(7px) saturate(112%)" },
           boxShadow:
             "inset 0 1px 0 rgba(255,255,255,0.82), inset 0 -1px 0 rgba(15,23,42,0.06)",
         }}
@@ -150,8 +150,8 @@ function LiquidGlassCard({ children, sx = [], ...paperProps }: PaperProps) {
             border: 0,
             backgroundImage:
               "radial-gradient(circle at 0 0, rgba(255,255,255,0.66) 0%, rgba(148,163,184,0.28) 32%, transparent 56%), radial-gradient(circle at 100% 100%, rgba(51,65,85,0.36) 0%, rgba(100,116,139,0.22) 40%, transparent 64%), linear-gradient(var(--glass-angle), rgba(226,232,240,0.76) 0%, rgba(148,163,184,0.52) 34%, rgba(100,116,139,0.48) 62%, rgba(71,85,105,0.48) 80%, rgba(203,213,225,0.64) 100%)",
-            backdropFilter: { xs: "none", md: "blur(5px) saturate(66%) contrast(110%) brightness(98%)" },
-            WebkitBackdropFilter: { xs: "none", md: "blur(5px) saturate(66%) contrast(110%) brightness(98%)" },
+            backdropFilter: { xs: "none", md: "blur(3px) saturate(72%)" },
+            WebkitBackdropFilter: { xs: "none", md: "blur(3px) saturate(72%)" },
             filter: { xs: "none", md: `url(#${filterId}) blur(0.55px)` },
             WebkitMask:
               "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
