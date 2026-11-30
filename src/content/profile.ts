@@ -178,15 +178,15 @@ const profile: PortfolioProfile = {
       id: "bizIntelEngine",
       title: "Business Decision Intelligence Engine",
       type: "Data Science / Machine Learning",
-      status: "In Development",
+      status: "Completed",
       description:
-        "An end-to-end business intelligence and machine learning system for turning e-commerce data into actionable recommendations.",
+        "An end-to-end business intelligence dashboard built with the Olist e-commerce dataset, turning data into actionable business recommendations.",
       highlights: [
-        "Analyzes customer, product, revenue, delivery, seller, and customer feedback data to explain business performance.",
-        "Organizes insights around three questions: What is happening? Why is it happening? What should the business do next?",
-        "Planned modules include customer segmentation, retention and value, product and revenue intelligence, delivery and seller analysis, customer voice, and ML recommendations.",
+        "Analyzes 96K+ delivered orders across customer, product, revenue, seller, delivery, and review intelligence.",
+        "Implements RFM and K-Means customer segmentation, with predictive ML experiments for repeat purchases, delivery delays, and customer dissatisfaction.",
+        "Provides evidence-based business recommendations through PostgreSQL-backed REST APIs and interactive visualizations.",
       ],
-      tech: ["Python", "Pandas", "NumPy", "SQL", "PostgreSQL", "scikit-learn", "Matplotlib", "Seaborn", "Flask", "HTML/CSS", "Bootstrap"],
+      tech: ["Python", "Pandas", "NumPy", "SQL", "PostgreSQL", "Scikit-learn", "Matplotlib", "Seaborn", "Flask", "Plotly", "Bootstrap"],
       link: "https://github.com/Sahil-1727/Business-Decision-Intelligence",
     },
     {
