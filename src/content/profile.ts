@@ -25,6 +25,16 @@ const profile: PortfolioProfile = {
     graduation: "Expected Graduation, 2027",
     experience: [
       {
+        title: "AI Engineer Intern — Havet AI",
+        period: "November 2026–Present",
+        location: "On-site",
+        highlights: [
+          "Develop MVPs for multiple conversational AI agents, including an interview agent, turning early concepts into functional prototypes.",
+          "Build and test WhatsApp automation for integration with the company website using the WhatsApp Business Platform.",
+          "Explore Meta for Developers and Meta Business Suite to configure business messaging and validate automation workflows ahead of deployment.",
+        ],
+      },
+      {
         title: "Freelance Backend Developer, Remote Client Project: PG Finder",
         period: "June 2026",
         location: "Remote",

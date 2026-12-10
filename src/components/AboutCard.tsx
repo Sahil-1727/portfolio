@@ -91,6 +91,7 @@ function AboutCard() {
                 backgroundColor: "white",
                 border: "1px solid",
                 borderColor: "divider",
+                "& + &": { mt: 2 },
               }}
             >
               <Typography variant="h6" sx={{ fontSize: { xs: "0.95rem", sm: "1.1rem", md: "1.25rem" }, lineHeight: 1.4 }}>{experience.title}</Typography>
