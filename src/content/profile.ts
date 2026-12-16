@@ -185,19 +185,20 @@ const profile: PortfolioProfile = {
   ],
   projects: [
     {
-      id: "bizIntelEngine",
-      title: "Business Decision Intelligence Engine",
-      type: "Data Science / Machine Learning",
+      id: "ragAssistant",
+      title: "Coursewise — RAG Assistant for Educational Videos",
+      type: "GenAI / RAG",
       description:
-        "An end-to-end business intelligence dashboard built with the Olist e-commerce dataset, turning data into actionable business recommendations.",
+        "A retrieval-augmented assistant that answers questions about educational videos with cited transcript passages and timestamped YouTube links.",
       highlights: [
-        "Analyzes 96K+ delivered orders across customer, product, revenue, seller, delivery, and review intelligence.",
-        "Implements RFM and K-Means customer segmentation, with predictive ML experiments for repeat purchases, delivery delays, and customer dissatisfaction.",
-        "Provides evidence-based business recommendations through PostgreSQL-backed REST APIs and interactive visualizations.",
+        "Built a local pipeline with FFmpeg and Whisper to extract lecture audio, transcribe Hindi speech, and preserve video titles and timestamps.",
+        "Prototyped retrieval with Ollama, BGE-M3 embeddings, and Llama 3.2, then expanded it into a responsive React and FastAPI app using ChromaDB for cited answers.",
+        "For the deployed version, grouped transcripts into 45-second passages, generated Gemini embeddings, and used Gemini to answer questions.",
+        "Deployed on Render with an encrypted course index and links to the original YouTube lessons at relevant timestamps.",
       ],
-      tech: ["Python", "Pandas", "NumPy", "SQL", "PostgreSQL", "Scikit-learn", "Matplotlib", "Seaborn", "Flask", "Plotly", "Bootstrap"],
-      link: "https://github.com/Sahil-1727/Business-Decision-Intelligence",
-      liveLink: "https://ecommerce-intelligence-hazel.vercel.app/",
+      tech: ["Python", "React", "FastAPI", "Whisper", "FFmpeg", "Ollama", "BGE-M3", "Llama 3.2", "ChromaDB", "Gemini API", "Docker", "Render"],
+      link: "https://github.com/Sahil-1727/Rag-Based-AI-Teaching-Assistant",
+      liveLink: "https://coursewise-ro10.onrender.com/",
     },
     {
       id: "aiInterviewer",
@@ -215,22 +216,6 @@ const profile: PortfolioProfile = {
       liveLink: "https://ai-interviewer-795b.onrender.com/",
     },
     {
-      id: "ragAssistant",
-      title: "Coursewise — RAG Assistant for Educational Videos",
-      type: "GenAI / RAG",
-      description:
-        "A retrieval-augmented assistant that answers questions about educational videos with cited transcript passages and timestamped YouTube links.",
-      highlights: [
-        "Built a local pipeline with FFmpeg and Whisper to extract lecture audio, transcribe Hindi speech, and preserve video titles and timestamps.",
-        "Prototyped retrieval with Ollama, BGE-M3 embeddings, and Llama 3.2, then expanded it into a responsive React and FastAPI app using ChromaDB for cited answers.",
-        "For the deployed version, grouped transcripts into 45-second passages, generated Gemini embeddings, and used Gemini to answer questions.",
-        "Deployed on Render with an encrypted course index and links to the original YouTube lessons at relevant timestamps.",
-      ],
-      tech: ["Python", "React", "FastAPI", "Whisper", "FFmpeg", "Ollama", "BGE-M3", "Llama 3.2", "ChromaDB", "Gemini API", "Docker", "Render"],
-      link: "https://github.com/Sahil-1727/Rag-Based-AI-Teaching-Assistant",
-      liveLink: "https://coursewise-ro10.onrender.com/",
-    },
-    {
       id: "devtrack",
       title: "DevTrack — AI-Powered Internship Tracker",
       type: "Full Stack",
@@ -246,18 +231,19 @@ const profile: PortfolioProfile = {
       liveLink: "https://devtrack-fjw4.onrender.com/",
     },
     {
-      id: "housePricePredictor",
-      title: "Bangalore House Price Predictor",
-      type: "Machine Learning",
+      id: "bizIntelEngine",
+      title: "Business Decision Intelligence Engine",
+      type: "Data Science / Machine Learning",
       description:
-        "A house price prediction service built with a trained machine learning pipeline and Flask API.",
+        "An end-to-end business intelligence dashboard built with the Olist e-commerce dataset, turning data into actionable business recommendations.",
       highlights: [
-        "Built a Random Forest pipeline with median imputation, standard scaling, and one-hot encoding using scikit-learn’s ColumnTransformer.",
-        "Evaluated the model with 10-fold cross-validation.",
-        "Deployed a Flask REST API with a /predict endpoint for real-time predictions from JSON input.",
+        "Analyzes 96K+ delivered orders across customer, product, revenue, seller, delivery, and review intelligence.",
+        "Implements RFM and K-Means customer segmentation, with predictive ML experiments for repeat purchases, delivery delays, and customer dissatisfaction.",
+        "Provides evidence-based business recommendations through PostgreSQL-backed REST APIs and interactive visualizations.",
       ],
-      tech: ["Python", "scikit-learn", "Flask", "REST API", "joblib"],
-      link: "https://github.com/Sahil-1727/bangalore-house-price-predictor",
+      tech: ["Python", "Pandas", "NumPy", "SQL", "PostgreSQL", "Scikit-learn", "Matplotlib", "Seaborn", "Flask", "Plotly", "Bootstrap"],
+      link: "https://github.com/Sahil-1727/Business-Decision-Intelligence",
+      liveLink: "https://ecommerce-intelligence-hazel.vercel.app/",
     },
     {
       id: "queueSystem",
@@ -272,6 +258,20 @@ const profile: PortfolioProfile = {
       tech: ["Python", "Flask", "SQL", "OpenRouteService API", "Brevo API"],
       link: "https://github.com/Sahil-1727/digital-queue-management-system",
       liveLink: "https://digital-queue-management-system-1.onrender.com",
+    },
+    {
+      id: "housePricePredictor",
+      title: "Bangalore House Price Predictor",
+      type: "Machine Learning",
+      description:
+        "A house price prediction service built with a trained machine learning pipeline and Flask API.",
+      highlights: [
+        "Built a Random Forest pipeline with median imputation, standard scaling, and one-hot encoding using scikit-learn’s ColumnTransformer.",
+        "Evaluated the model with 10-fold cross-validation.",
+        "Deployed a Flask REST API with a /predict endpoint for real-time predictions from JSON input.",
+      ],
+      tech: ["Python", "scikit-learn", "Flask", "REST API", "joblib"],
+      link: "https://github.com/Sahil-1727/bangalore-house-price-predictor",
     },
     {
       id: "smartHome",
