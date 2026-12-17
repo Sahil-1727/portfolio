@@ -152,7 +152,7 @@ function LiquidGlassCard({ children, sx = [], ...paperProps }: PaperProps) {
               "radial-gradient(circle at 0 0, rgba(255,255,255,0.66) 0%, rgba(148,163,184,0.28) 32%, transparent 56%), radial-gradient(circle at 100% 100%, rgba(51,65,85,0.36) 0%, rgba(100,116,139,0.22) 40%, transparent 64%), linear-gradient(var(--glass-angle), rgba(226,232,240,0.76) 0%, rgba(148,163,184,0.52) 34%, rgba(100,116,139,0.48) 62%, rgba(71,85,105,0.48) 80%, rgba(203,213,225,0.64) 100%)",
             backdropFilter: { xs: "none", md: "blur(3px) saturate(72%)" },
             WebkitBackdropFilter: { xs: "none", md: "blur(3px) saturate(72%)" },
-            filter: { xs: "none", md: `url(#${filterId}) blur(0.55px)` },
+            filter: { xs: "none", md: "blur(0.55px)" },
             WebkitMask:
               "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
             WebkitMaskComposite: "xor",
